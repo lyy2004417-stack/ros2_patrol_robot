@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" >
+<xacro:include filename="$(find fishbot_description)/urdf/fishbot/common_inertia.xacro"/>
+    <!-- 声明 arm 模块 -->
+    <xacro:macro name="arm_xacro" params=" xyz">
+        <link name="arm_link">
+            <visual>
+                <origin xyz="0.05 0 0" rpy="0 0 0" />
+                <geometry>
+                    <box size="0.10 0.02 0.02" />
+                </geometry>
+                <material name="red">
+                    <color rgba="1.0 0.0 0.0 0.8" />
+                </material>
+            </visual>
+            <collision>
+                <origin xyz="0.05 0 0" rpy="0 0 0" />
+                <geometry>
+                    <box size="0.10 0.02 0.02" />
+                </geometry>
+                <material name="red">
+                    <color rgba="1.0 0.0 0.0 0.8" />
+                </material>
+                
+            </collision>
+            <xacro:box_inertia m="0.05" w="0.10" h="0.02" d="0.02 " />
+        </link>
+        <joint name="arm_joint" type="revolute">
+            <parent link="base_link" />
+            <child link="arm_link" />
+            <origin xyz="${xyz}" />
+            <axis xyz="0.0 1.0 0.0"/>
+            <limit lower="-1.57" upper="1.57" effort="0.1" velocity="1.0" /> 
+        </joint>
+            <gazebo reference="arm_link">
+            <material>Gazebo/Red</material>
+        </gazebo>
+    </xacro:macro>
+
+</robot>

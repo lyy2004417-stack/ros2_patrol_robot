@@ -1,0 +1,5 @@
+patrol_node:
+  ros__parameters:
+    initial_point: [0.0, 0.0, 0.0]
+    target_points: [2.0, 1.0, 0.0, 2.0, -5.0, 3.14, -8.0, -5.0, 1.57, -5.0, 2.0, 1.57]
+    use_sim_time: true
